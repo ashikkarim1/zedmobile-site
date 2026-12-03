@@ -1326,8 +1326,8 @@ footer .wrap{padding-block:40px;display:flex;flex-wrap:wrap;gap:16px 40px;justif
   const countEls = $$('.tile .big, .kpi b');
   const cio = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; cio.unobserve(e.target);
       const el=e.target, m=el.textContent.match(/^([^\d]*)([\d][\d,]*)([^\d]*)$/); if(!m||RM) return;
-      const end=+m[2].replace(/,/g,''); if(!end) return; const t0=performance.now(), dur=1200;
-      const f=now=>{ const p=Math.min(1,(now-t0)/dur), v=Math.round(end*(1-Math.pow(1-p,3))); el.textContent=m[1]+v.toLocaleString('en-CA')+m[3]; if(p<1) requestAnimationFrame(f); };
+      if(/^(19|20)\d\d$/.test(m[2])) return; const sep=m[2].includes(','); const end=+m[2].replace(/,/g,''); if(!end) return; const t0=performance.now(), dur=1200;
+      const f=now=>{ const p=Math.min(1,(now-t0)/dur), v=Math.round(end*(1-Math.pow(1-p,3))); el.textContent=m[1]+(sep?v.toLocaleString('en-CA'):String(v))+m[3]; if(p<1) requestAnimationFrame(f); };
       requestAnimationFrame(f); }),{threshold:.6}) : null;
   if(cio) countEls.forEach(el=>cio.observe(el));
 
