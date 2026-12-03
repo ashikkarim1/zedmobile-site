@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Zed Mobile: a people-first Canadian wireless carrier. Canadian at home, local everywhere. Targeting launch late 2027.">
+<meta name="description" content="Zed Mobile: wireless without borders. Canada is home, the world is yours. One Canadian number and one subscription for people who live globally. Pre-launch, targeting late 2027.">
 <meta name="theme-color" content="#1B3BFF">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231B3BFF'/%3E%3Cpath d='M16 20H39L18 44H46' fill='none' stroke='%23fff' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='49' cy='20' r='4.8' fill='%23E23A3F'/%3E%3Cpath d='M49 11.5a8.5 8.5 0 0 1 8.5 8.5' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231B3BFF'/%3E%3Cpath d='M16 20H39L18 44H46' fill='none' stroke='%23fff' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='49' cy='20' r='4.8' fill='%23E23A3F'/%3E%3C/svg%3E">
@@ -509,6 +509,32 @@ form.inv label.chk input{width:auto;flex:none;margin-top:3px;padding:0}
 .consent a{color:inherit;text-decoration:underline}
 a.tag{text-decoration:none}
 @media (min-width:981px){ .plans{grid-template-rows:auto auto auto 1fr auto} .plan{grid-row:span 5;grid-template-rows:subgrid} }
+
+/* strategy pass */
+@media (min-width:981px){ .plans{grid-template-columns:repeat(4,1fr)} }
+@media (min-width:981px) and (max-width:1240px){ .plans{grid-template-columns:repeat(2,1fr)} }
+.price .per{font-size:14px;color:var(--ink-2)}
+.plan.hot .price .per{color:color-mix(in srgb,var(--ice) 70%,transparent)}
+.plan .price{flex-wrap:wrap;column-gap:8px;row-gap:2px}
+.plan .price b{font-size:clamp(30px,2.5vw,40px);white-space:nowrap}
+.cx{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.cx li{font-size:14px;padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);background:var(--card)}
+.pcard .tag{justify-self:start}
+.status{width:100%;border-collapse:collapse;font-size:15px}
+.status td,.status th{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.status th{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.status .st{font-family:var(--f-mono);font-size:13px;white-space:nowrap}
+.status .st.no{color:var(--red)} .status .st.wip{color:var(--blue)}
+.moat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;counter-reset:m}
+.moat .pcard h3::before{counter-increment:m;content:counter(m) ". ";color:var(--blue)}
+.fund{display:grid;gap:10px}
+.fund .row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fund .row b{font-family:var(--f-mono)}
+.wait-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(820px,100%)}
+.wait-more label{display:grid;gap:4px;font-size:13px;font-weight:600;opacity:.95}
+.wait-more select,.wait-more input{font:inherit;font-weight:400;font-size:14px;padding:10px 12px;border-radius:12px;border:0;background:#fff;color:#0C1322;min-width:0}
+@media (max-width:760px){ .wait-more{grid-template-columns:1fr 1fr} }
+@media (max-width:480px){ .wait-more{grid-template-columns:1fr} }
 </style>
 
 </head>
@@ -536,7 +562,7 @@ a.tag{text-decoration:none}
       <div class="hero-copy">
         <span class="tag"><i class="dot"></i>In MVNO discussions · Targeting late 2027</span>
         <h1 class="display">Canadian at home. <em>Local everywhere.</em></h1>
-        <p class="lede"><b style="color:var(--ink)">Welcome to Zed Mobile, the last stop you'll ever make for your wireless needs, globally.</b> Built for the real cost of living in Canada and travelling abroad. Humans where you need them, 24/7. AI behind the scenes so the savings come back to you. We take care of you from A to Zed.</p>
+        <p class="lede"><b style="color:var(--ink)">Canada is home. The world is yours.</b> zed is the wireless company for people who live globally: one Canadian number and one subscription, connected wherever life takes you. Humans where you need them, 24/7. AI behind the scenes so the savings come back to you. We take care of you from A to Zed.</p>
         <div class="hero-ctas">
           <a class="btn primary" href="#join">Get early access</a>
           <a class="btn ghost" href="#plans">See the plans</a>
@@ -590,15 +616,30 @@ a.tag{text-decoration:none}
     </div>
   </section>
 
+    <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Wireless without borders</span><h2 class="display">Canada is home. The world is yours.</h2><p class="lede">One number. One subscription. Connected wherever life takes you. Built for Canadians, newcomers, families and everyone with a life beyond one country.</p></div>
+      <div class="tiles">
+        <div class="tile"><span class="big">1</span><h3>Canadian number, everywhere</h3><p>On Zed Global, your Canadian number is planned to keep working abroad for calls, texts and the security codes your bank sends, where supported.</p></div>
+        <div class="tile"><span class="big">0</span><h3>Day passes in the Zed Global footprint</h3><p>Planned to include Canada, the US, Mexico, the UK and Europe at launch, then more destinations where Canadians travel.</p></div>
+        <div class="tile"><span class="big">☎ home</span><h3>Calls home included</h3><p>Call family in the countries Canadians call most, as part of Zed Global.</p></div>
+        <div class="tile"><span class="big">24/7</span><h3>zed Concierge</h3><p>A real person in Canada, any hour, in English and French. AI behind the scenes keeps costs down.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">The zed promise</span><h2 class="display">The smartest wireless subscription in Canada.</h2><p class="lede">Better Canadian wireless. Global connectivity. No nonsense.</p></div>
-      <div class="tiles">
-        <div class="tile"><span class="big">0</span><h3>Day passes on Zed Global</h3><p>Zed Global is planned to include roaming in Canada, the US, Mexico, the UK and Europe at launch, then more destinations where Canadians travel. Keep your number, skip the day passes.</p></div>
-        <div class="tile"><span class="big">☎ home</span><h3>Long distance included</h3><p>Call family in the countries Canadians call most, as part of your plan.</p></div>
-        <div class="tile"><span class="big">24/7</span><h3>Humans where you need them</h3><p>A real person in our Canadian call centre, any hour, in English and French. AI handles the routine so the savings come back to you.</p></div>
-        <div class="tile"><span class="big">5 min</span><h3>eSIM activation</h3><p>Sign up, scan, connected. Keep your number. No store, no line, no contract.</p></div>
+      <div class="sec-head"><span class="eyebrow">The connected Canadian membership</span><h2 class="display">One account. A world of possibilities.</h2><p class="lede">Wireless is where it starts. Your zed account is designed to connect your plan, your travel, your family and your rewards, and later, through licensed partners, your payments.</p></div>
+      <div class="pgrid">
+        <div class="pcard"><span class="tag blue">At launch</span><h3>zed Mobile</h3><p>Everyday Canadian wireless: 5G data, Canada-wide talk and text, month to month.</p></div>
+        <div class="pcard"><span class="tag blue">At launch</span><h3>Zed Global</h3><p>International data, voice and travel on one Canadian number. Our flagship.</p></div>
+        <div class="pcard"><span class="tag blue">Launch year</span><h3>Zed Family</h3><p>One wireless household: shared data, shared rewards and parent-managed lines.</p></div>
+        <div class="pcard"><span class="tag blue">At launch</span><h3>Zed Points</h3><p>Loyalty, referrals and partner benefits that turn into real dollars off your bill.</p></div>
+        <div class="pcard"><span class="tag">After launch</span><h3>zed Pay</h3><p>Payments and money home, provided through licensed financial partners.</p></div>
+        <div class="pcard"><span class="tag blue">At launch</span><h3>zed Concierge</h3><p>A real person 24/7, with AI for bills, alerts and eSIM fixes.</p></div>
       </div>
+      <p class="illus" style="margin-top:16px">All services are planned and depend on partner agreements and regulatory requirements.</p>
     </div>
   </section>
 
@@ -606,7 +647,7 @@ a.tag{text-decoration:none}
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow">Why zed</span><h2 class="display">Built for Canadians with a life in two countries.</h2><p class="lede">One in four people in Canada is an immigrant, and millions more travel, winter south or have family abroad. Too often, wireless treats that life as an add-on. We're building zed around it.</p></div>
       <div class="why">
-        <a class="wcard feature" href="#newcomers"><span class="eyebrow">Calls home + money home</span><h3>Call family and send money home from one app.</h3><p>Long distance to top calling countries comes with Zed Global, and zed Pay will send money home through a licensed transfer partner. Corridors in planning: India, the Philippines, China, Pakistan and the UAE.</p><span class="go">For newcomers →</span></a>
+        <a class="wcard feature" href="#newcomers"><span class="eyebrow">Calls home + money home</span><h3>Call family and send money home from one app.</h3><p>Long distance to top calling countries comes with Zed Global, and zed Pay is planned to send money home through a licensed transfer partner after launch, starting with corridors such as India, the Philippines, Pakistan and the UAE.</p><span class="go">For newcomers →</span></a>
         <a class="wcard" href="#newcomers"><span class="eyebrow">Land connected</span><h3>New to Canada? Arrive connected.</h3><p>Activate your eSIM before you fly. Designed so you won't need a Canadian credit history.</p><span class="go">How it works →</span></a>
         <a class="wcard" href="#plans"><span class="eyebrow">Snowbird mode</span><h3>Months away, same number.</h3><p>Long stays in the US or Mexico on Zed Global, without giving up your Canadian number.</p><span class="go">See Zed Global →</span></a>
         <a class="wcard" href="#trust"><span class="eyebrow">Transparent by design</span><h3>Trust you can check.</h3><p>AI explains your bill in plain language, SIM-swap protection is on by default, and we publish how fast you reach a human.</p><span class="go">Our trust page →</span></a>
@@ -646,9 +687,10 @@ a.tag{text-decoration:none}
     </div>
   </section>
 
-  <section class="sec">
+    <section class="sec">
     <div class="wrap chat-wrap">
-      <div class="sec-head" style="margin:0"><span class="eyebrow">People first · 24/7</span><h2 class="display">Humans where you need them. AI to keep the savings with you.</h2><p class="lede">AI handles the routine: activation, usage alerts, bill questions and eSIM setup. That keeps our costs down, and we pass the savings back to you. When you need a person, our Canadian call centre answers 24/7 in English and French, whether it's 3 a.m. in Toronto or 3 p.m. in Tokyo.</p></div>
+      <div class="sec-head" style="margin:0"><span class="eyebrow">zed Concierge · 24/7</span><h2 class="display">A real person, any hour. AI behind the scenes.</h2><p class="lede">AI handles the routine: activation, usage alerts, bill questions and eSIM setup. That keeps our costs down, and we pass the savings back to you. When you need a person, our Canadian team answers 24/7 in English and French, whether it's 3 a.m. in Toronto or 3 p.m. in Tokyo.</p>
+        <ul class="cx"><li>No endless phone menus</li><li>Your bill explained by AI</li><li>Instant eSIM troubleshooting</li><li>Alerts before you use too much abroad</li><li>Published time to a human</li></ul></div>
       <div class="chat" id="chat" aria-live="polite"></div>
     </div>
   </section>
@@ -664,7 +706,7 @@ a.tag{text-decoration:none}
     <div class="wrap">
       <div class="sec-head"><span class="eyebrow">Getting started</span><h2 class="display">Connected in five minutes.</h2></div>
       <div class="steps">
-        <div class="step"><span class="n">Step 1</span><h3>Pick a plan</h3><p class="muted">Home, Global or Data. Bring your number or get a new one.</p></div>
+        <div class="step"><span class="n">Step 1</span><h3>Pick a plan</h3><p class="muted">Home, Global, Newcomer or Data. Bring your number or get a new one.</p></div>
         <div class="step"><span class="n">Step 2</span><h3>Scan your eSIM</h3><p class="muted">Install from the app on any unlocked eSIM phone. Physical SIM if you need one.</p></div>
         <div class="step"><span class="n">Step 3</span><h3>You're on zed</h3><p class="muted">Start earning Zed Points from day one.</p></div>
       </div>
@@ -676,7 +718,9 @@ a.tag{text-decoration:none}
       <div class="sec-head"><span class="eyebrow">Questions</span><h2 class="display">Good questions.</h2></div>
       <div class="faq">
         <details><summary>When does zed launch?</summary><p>We're targeting late 2027. We're in discussions to become an MVNO in Canada, completing our financing and lining up roaming partners. Join the waitlist to be first in.</p></details>
-        <details><summary>How much will zed cost?</summary><p>We'll announce pricing before launch, once our network and roaming agreements are signed. Founding members on the waitlist hear first and get launch pricing first.</p></details>
+        <details><summary>How much will zed cost?</summary><p>Our plans page shows indicative price ranges. Final prices come before launch, once our network and roaming agreements are signed. Founding members on the waitlist hear first and get launch pricing first.</p></details>
+        <details><summary>Lots of plans now include the US and Mexico. What's different?</summary><p>Zed Global is built for a wider life: the UK and Europe at launch as well as the US and Mexico, calls home to the countries Canadians call most, newcomer set-up before you fly, family accounts, rewards and a real person 24/7. Roaming is one part of a membership, not a single add-on.</p></details>
+        <details><summary>Is Zed Global the same as a travel eSIM?</summary><p>No. Zed Global keeps your Canadian number working abroad in the included countries. A zed travel eSIM adds extra data for countries outside that footprint, alongside your number.</p></details>
         <details><summary>Whose network will zed use?</summary><p>We're in discussions with Canadian carriers to run zed as an MVNO on a national network. We'll name our host partner once agreements are signed.</p></details>
         <details><summary>Where does Zed Global work?</summary><p>We launch with Canada, the US, Mexico, the UK and Europe. From there we're adding as many destinations as we can, starting with the places Canadians travel to most. We'll publish the full list, data allowances and fair-use limits before launch.</p></details>
         <details><summary>Can I keep my number?</summary><p>Yes. Number transfer will be part of sign-up at launch.</p></details>
@@ -692,34 +736,40 @@ a.tag{text-decoration:none}
 <div class="route" data-route="plans" hidden>
   <section class="page-hero">
     <div class="wrap">
-      <span class="eyebrow">Plans · target pricing, pre-launch</span>
-      <h1 class="display">Three plans. No fine print.</h1>
-      <p class="lede">Every plan: eSIM in five minutes, no contract, humans 24/7, Zed Points from day one. We'll announce pricing before launch, and founding members on the waitlist get launch pricing first.</p>
+      <span class="eyebrow">Plans · indicative price ranges, pre-launch</span>
+      <h1 class="display">Four ways to join. No fine print.</h1>
+      <p class="lede">Every plan: eSIM in minutes, no contract, a real person 24/7 and Zed Points from day one. The price ranges below are indicative targets. Final plans and prices come before launch, and founding members on the waitlist get launch pricing first.</p>
     </div>
   </section>
-  <section class="sec tight" style="border-top:0">
+    <section class="sec tight" style="border-top:0">
     <div class="wrap">
       <div class="plans">
         <article class="plan">
           <span class="eyebrow">Everyday Canadian wireless</span><h3>zed Home</h3>
-          <div class="price"><span class="soon">Pricing announced before launch</span></div>
-          <ul><li>Generous 5G data</li><li>Unlimited talk and text in Canada</li><li>Calls to the US and Mexico</li><li>Travel add-ons when you need them</li><li>Zed Points on every bill</li></ul>
+          <div class="price"><b>$35–45</b><span class="per">/mo · indicative</span></div>
+          <ul><li>50–100 GB Canadian 5G data (target, subject to wholesale availability)</li><li>Unlimited Canada-wide talk and text</li><li>Calls to selected international destinations</li><li>eSIM or physical SIM</li><li>Zed Points on every bill</li><li>Month to month</li></ul>
           <a class="btn ghost" href="#join">Join waitlist</a>
         </article>
         <article class="plan hot">
-          <span class="eyebrow" style="color:#8EA0FF">Our hero plan · wireless without borders</span><h3>zed Global</h3>
-          <div class="price"><span class="soon">Pricing announced before launch</span></div>
-          <ul><li>More 5G data, at home and abroad</li><li>Roaming in Canada, the US and Mexico</li><li>Plus the UK and Europe at launch</li><li>More destinations added over time, led by where Canadians travel</li><li>Keep your Canadian number abroad, no roaming packages</li><li>Long distance to top calling countries</li><li>2x Zed Points while travelling</li></ul>
+          <span class="eyebrow" style="color:#8EA0FF">Flagship · one number, one plan, the world</span><h3>Zed Global</h3>
+          <div class="price"><b>$59–79</b><span class="per">/mo · indicative</span></div>
+          <ul><li>Canadian 5G data, plus data in the US, Mexico, the UK and Europe</li><li>One Canadian number that keeps working abroad</li><li>Calls and texts while travelling, where supported</li><li>Long-distance allowance to top calling countries</li><li>Travel eSIM add-ons for other countries</li><li>2x Zed Points while travelling</li><li>Fair-use allowances published before launch</li></ul>
           <a class="btn primary" href="#join">Join waitlist</a>
         </article>
         <article class="plan">
-          <span class="eyebrow">For tablets and backups</span><h3>zed Data</h3>
-          <div class="price"><span class="soon">Pricing announced before launch</span></div>
-          <ul><li>Data-only eSIM</li><li>Affordable top-ups in the app</li><li>Add to a tablet, laptop or second phone</li><li>Pause any month</li></ul>
+          <span class="eyebrow">Arrive connected</span><h3>Zed Newcomer</h3>
+          <div class="price"><b>$35–65</b><span class="per">/mo · indicative</span></div>
+          <ul><li>A Canadian number before you land</li><li>eSIM activated before you fly</li><li>No Canadian credit file needed, subject to identity and fraud checks</li><li>International calling to family</li><li>Add family lines as they arrive</li><li>Offers through settlement and university partners</li></ul>
+          <a class="btn ghost" href="#newcomers">How it works</a>
+        </article>
+        <article class="plan">
+          <span class="eyebrow">Travel, tablets and top-ups</span><h3>zed Data</h3>
+          <div class="price"><b>$10–30</b><span class="per">/package · indicative</span></div>
+          <ul><li>Travel eSIMs for countries outside Zed Global</li><li>Data for tablets and second devices</li><li>Data top-ups</li><li>Short stays and visitors</li></ul>
           <a class="btn ghost" href="#join">Join waitlist</a>
         </article>
       </div>
-      <p class="note" style="margin-top:18px;max-width:70ch">Plan features are proposed and depend on our wholesale agreements. Pricing, data allowances, roaming destinations, fair-use limits and whether calls and texts are included abroad will be published before launch.</p>
+      <p class="note" style="margin-top:18px;max-width:78ch">Indicative price ranges, not confirmed retail prices or offers. Data allowances, roaming destinations, calling countries, fair-use limits and whether calls and texts work abroad depend on our network and roaming agreements, and will be confirmed before launch.</p>
     </div>
   </section>
   <section class="sec">
@@ -729,20 +779,21 @@ a.tag{text-decoration:none}
       <div class="ld-out" id="ld-out"></div>
     </div>
   </section>
-  <section class="sec">
+    <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Side by side</span><h2 class="display">Built in, not bolted on.</h2></div>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>What you get</th><th>zed (planned)</th><th>Add-on model</th></tr></thead>
-          <tbody>
-            <tr><td>Roaming</td><td>Included on Global</td><td>A daily or trip pass for each trip</td></tr>
-            <tr><td>Long distance home</td><td>Included on Global</td><td>A separate add-on or per-minute rate</td></tr>
-            <tr><td>Contract</td><td>None, month to month</td><td>Can be tied to a device financing term</td></tr>
-          </tbody>
-        </table>
+      <div class="sec-head"><span class="eyebrow">Zed Global and travel eSIMs</span><h2 class="display">Two products that work together.</h2><p class="lede">You shouldn't need to understand roaming, eSIM profiles or travel passes. Here's the one distinction worth knowing.</p></div>
+      <div class="two">
+        <div class="card"><span class="eyebrow">Zed Global subscription</span><h3>Your Canadian number, abroad</h3><ul><li>Works through our contracted roaming partners in the Zed Global footprint</li><li>Calls, texts and data on your own number, where supported</li><li>Reachable for family and for the security codes your bank sends</li></ul></div>
+        <div class="card"><span class="eyebrow">zed travel eSIM</span><h3>Extra data, anywhere else</h3><ul><li>A data add-on for countries outside the included footprint</li><li>Sits alongside your Zed Global line, so your number stays on</li><li>Bought and installed in the app in minutes</li></ul></div>
       </div>
-      <p class="note" style="margin-top:14px">"Add-on model" means plans that sell roaming as passes and long distance as an add-on. Some plans in Canada already include some of these features. zed features are planned and depend on our wholesale agreements.</p>
+      <p class="illus" style="margin-top:16px">Before launch we'll test calls, texts, number reachability and emergency calling destination by destination, on real devices.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap two" style="align-items:start">
+      <div class="sec-head" style="margin:0"><span class="eyebrow">Zed Family · launch year</span><h2 class="display">One wireless household.</h2><p class="lede">Built into every zed account from day one, so the whole family can join as they're ready.</p></div>
+      <div class="card"><h3>Planned for Zed Family</h3><ul><li>Shared data pools</li><li>Shared Zed Points</li><li>Parent-managed accounts</li><li>International calling between family members</li><li>Family travel connectivity</li><li>Multi-line discounts</li></ul></div>
     </div>
   </section>
 </div>
@@ -753,7 +804,7 @@ a.tag{text-decoration:none}
     <div class="wrap">
       <span class="eyebrow">Zed Points · loyalty, payments and global perks</span>
       <h1 class="display">Your phone bill should pay you back.</h1>
-      <p class="lede">A real loyalty program, not a gimmick. Earn Zed Points on every bill and every referral, and double points when you travel with Zed Global. Redeem them against future bills or on perks where Canadians travel most. Family accounts earn together.</p>
+      <p class="lede">A real loyalty program, not a gimmick. Earn Zed Points on every bill and every referral, and double points when you travel with Zed Global. Redeem them against future bills or on perks where Canadians travel most. Every 1,000 points is worth $10 off your bill. Family accounts earn together.</p>
     </div>
   </section>
   <section class="sec tight" style="border-top:0">
@@ -764,10 +815,11 @@ a.tag{text-decoration:none}
           <div class="field"><label for="p-mo">Months on zed <output id="o-mo">8</output></label><input id="p-mo" type="range" min="0" max="36" value="8"></div>
           <div class="field"><label for="p-ref">Friends referred <output id="o-ref">1</output></label><input id="p-ref" type="range" min="0" max="10" value="1"></div>
           <div class="field"><label for="p-trip">Travel days per year <output id="o-trip">14</output></label><input id="p-trip" type="range" min="0" max="120" value="14"></div>
-          <p class="note">Illustrative earn rates: 100 points per month, 1,000 per referral, 20 per travel day.</p>
+          <p class="note">Illustrative: 100 points per month, 1,000 per referral, 20 per travel day. 1,000 points = $10 off your bill.</p>
         </div>
         <div class="score" aria-live="polite">
           <div class="row"><div><small>Your Zed Points</small></div><span class="num blue" id="p-total">2,080</span></div>
+          <div class="row"><div><small>Worth off your bill</small></div><span class="num" id="p-cash">$20.80</span></div>
           <div style="display:grid;gap:8px"><small id="p-next">420 points to All-Star</small><div class="meter"><b id="p-bar" style="width:40%"></b></div></div>
           <div class="row"><div><small>Current tier</small></div><span class="num" id="p-tier" style="font-size:clamp(28px,4vw,44px)">Rookie</span></div>
         </div>
@@ -790,10 +842,10 @@ a.tag{text-decoration:none}
       <div class="dest-grid" id="dest-grid"></div>
     </div>
   </section>
-  <section class="sec">
+    <section class="sec">
     <div class="wrap two">
-      <div class="card"><span class="eyebrow">zed Pay</span><h3>Payments in the app</h3><ul><li>Pay your bill, top up data and redeem perks in one place</li><li>Points and card payments at partner merchants</li><li>Built for travel: clear currency conversion up front</li></ul></div>
-      <div class="card"><span class="eyebrow">Referrals</span><h3>Bring your crew</h3><ul><li>1,000 points for you and your friend</li><li>Share your code from the app, straight to stories</li><li>Family accounts earn and redeem points together</li></ul></div>
+      <div class="card"><span class="eyebrow">zed Pay · after launch, with licensed partners</span><h3>Payments and money home, step by step</h3><ul><li><b>zed Wallet:</b> pay your bill, top up and redeem points</li><li><b>zed Remit:</b> send money home through a registered, regulated transfer partner</li><li><b>Travel money:</b> clear foreign exchange and travel spending</li><li>First corridors under review: India, the Philippines, Pakistan and the UAE, with China subject to partner availability</li></ul><p class="note">zed Pay is not part of our launch. Payments and transfers will be provided by regulated partners.</p></div>
+      <div class="card"><span class="eyebrow">Referrals</span><h3>Bring your crew</h3><ul><li>1,000 points for you and your friend, worth $10 each</li><li>Share your code from the app, straight to stories</li><li>Family accounts earn and redeem points together</li></ul></div>
     </div>
   </section>
 </div>
@@ -845,12 +897,12 @@ a.tag{text-decoration:none}
   </section>
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Advisors</span><h2 class="display">Backed by people who've done this.</h2><p class="lede">We're inviting advisors from our network across Canadian carriers, network technology, payments and capital markets. Names appear here once confirmed.</p></div>
+      <div class="sec-head"><span class="eyebrow">Advisors</span><h2 class="display">Backed by people who've done this.</h2><p class="lede">We're recruiting advisors with carrier, roaming, regulatory and fintech experience. We'll name them here only once they've formally joined.</p></div>
       <div class="adv">
-        <div><span class="ph">+</span><h3>Canadian carrier leadership</h3><p class="note">Seat being confirmed</p></div>
-        <div><span class="ph">+</span><h3>Network and roaming</h3><p class="note">Seat being confirmed</p></div>
-        <div><span class="ph">+</span><h3>Payments and fintech</h3><p class="note">Seat being confirmed</p></div>
-        <div><span class="ph">+</span><h3>Capital markets</h3><p class="note">Seat being confirmed</p></div>
+        <div><span class="ph">+</span><h3>Canadian carrier leadership</h3><p class="note">Open seat · recruiting</p></div>
+        <div><span class="ph">+</span><h3>Network and roaming</h3><p class="note">Open seat · recruiting</p></div>
+        <div><span class="ph">+</span><h3>Payments and fintech</h3><p class="note">Open seat · recruiting</p></div>
+        <div><span class="ph">+</span><h3>Telecom regulatory</h3><p class="note">Open seat · recruiting</p></div>
       </div>
     </div>
   </section>
@@ -873,8 +925,8 @@ a.tag{text-decoration:none}
   <section class="page-hero">
     <div class="wrap">
       <span class="tag"><i class="dot"></i>For accredited and institutional investors</span>
-      <h1 class="display">Back the Canadian challenger.</h1>
-      <p class="lede">zed is pre-launch and in discussions to become an MVNO in Canada. While the market consolidates, there's plenty of room for a people-first brand that's affordable and easy to join. We're raising to launch in late 2027, led by a team that has helped build Canadian carriers before.</p>
+      <h1 class="display">Wireless without borders.</h1>
+      <p class="lede">zed is building a global-first Canadian wireless platform for people whose lives extend beyond one country. Wireless is the entry point. The ambition is a lasting customer relationship across connectivity, travel, family, rewards and, through licensed partners, payments. Led by a team that has helped build Canadian carriers before.</p>
       <div class="hero-ctas"><a class="btn primary" href="#invest-form">Request the investor deck</a><a class="btn ghost" href="#story">Meet the team</a></div>
       <p class="illus" style="margin-top:18px">Information only. Not an offer to sell, or a solicitation of an offer to buy, securities.</p>
     </div>
@@ -882,58 +934,113 @@ a.tag{text-decoration:none}
   <section class="sec tight" style="border-top:0">
     <div class="wrap">
       <div class="kpis">
-        <div class="kpi"><span class="eyebrow">Stage</span><b>Pre-launch</b><span class="note">In MVNO discussions</span></div>
+        <div class="kpi"><span class="eyebrow">Stage</span><b>Pre-launch</b><span class="note">In MVNO discussions, nothing signed yet</span></div>
         <div class="kpi"><span class="eyebrow">Launch</span><b>Late 2027</b><span class="note">Canada-wide target</span></div>
-        <div class="kpi"><span class="eyebrow">Round</span><b>Two tranches</b><span class="note">Milestone-based, details shared privately</span></div>
-        <div class="kpi"><span class="eyebrow">Model</span><b>MVNO</b><span class="note">People first, AI-run, asset-light</span></div>
+        <div class="kpi"><span class="eyebrow">Seed round</span><b>C$7.5M</b><span class="note">Two milestone-based closes</span></div>
+        <div class="kpi"><span class="eyebrow">Model</span><b>MVNO platform</b><span class="note">Asset-light, customer-owned</span></div>
       </div>
     </div>
   </section>
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Why now</span><h2 class="display">The window is open.</h2></div>
+      <div class="sec-head"><span class="eyebrow">Investment thesis</span><h2 class="display">A better customer relationship on top of wholesale networks.</h2><p class="lede">We won't beat the national carriers at building networks, and we don't need to. We aim to build the better relationship with people who travel, study, work, relocate and keep family across borders.</p></div>
       <div class="tiles">
-        <div class="tile"><span class="big">Gap</span><h3>Consolidation leaves room</h3><p>As Canadian wireless consolidates, we see room for a new people-first brand built for lives that cross borders, affordable and easy to join.</p></div>
-        <div class="tile"><span class="big">eSIM</span><h3>Distribution went digital</h3><p>Mainstream phones now support eSIM, so a carrier can sign up customers without stores or shipping.</p></div>
+        <div class="tile"><h3>The problem</h3><p>Canadian wireless is built around domestic boundaries. Roaming, multiple SIMs, newcomer activation and support are still more complicated than they need to be.</p></div>
+        <div class="tile"><h3>The solution</h3><p>One Canadian mobile identity, one digital account and a connected global experience.</p></div>
+        <div class="tile"><h3>The business model</h3><p>Monthly subscriptions, international connectivity, add-ons, partner distribution and, later, financial-services commissions.</p></div>
+        <div class="tile"><h3>The opportunity</h3><p>A scalable Canadian customer platform with room to grow into adjacent services and, over time, other markets.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Three businesses, in order</span><h2 class="display">The first funds the second. The second distributes the third.</h2></div>
+      <div class="pgrid">
+        <div class="pcard"><span class="tag blue">1 · Telecommunications</span><h3>Recurring subscriptions</h3><p>Home, Global, Newcomer and Data plans on a host network. The foundation and the first priority.</p></div>
+        <div class="pcard"><span class="tag blue">2 · Consumer platform</span><h3>Family, travel and loyalty</h3><p>Family accounts, travel connectivity, newcomer services and Zed Points deepen each relationship.</p></div>
+        <div class="pcard"><span class="tag">3 · Financial services</span><h3>Payments and remittances</h3><p>Added only after wireless works, through regulated partners, without balance-sheet risk.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Why now</span><h2 class="display">The window is open, and it's competitive.</h2></div>
+      <div class="tiles">
         <div class="tile"><span class="big">23%</span><h3>A global country</h3><p>About 23% of people in Canada are or have been immigrants (2021 Census), with family and calls that cross borders.</p></div>
-        <div class="tile"><span class="big">$$$</span><h3>Roaming frustration</h3><p>Daily roaming passes can turn a trip into a billing event. We think travellers want a plan that just works abroad.</p></div>
+        <div class="tile"><span class="big">eSIM</span><h3>Distribution went digital</h3><p>Mainstream phones support eSIM, so a provider can sign customers up before they even arrive in Canada.</p></div>
+        <div class="tile"><span class="big">US·MX</span><h3>Roaming is becoming standard</h3><p>Canada-US-Mexico plans are now common. That's why zed is built as a complete membership, not another plan with roaming.</p></div>
+        <div class="tile"><span class="big">Partners</span><h3>Trusted distribution</h3><p>Immigration, university and employer partners can introduce customers before competitors ever reach them.</p></div>
       </div>
     </div>
   </section>
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Business model</span><h2 class="display">Not the cheapest. The smartest.</h2><p class="lede">We don't compete on being the cheapest wireless provider in Canada. We aim to be the smartest wireless subscription: subscription revenue anchors the business, with Zed Global as the hero product, while loyalty, payments and travel partnerships add margin and keep customers on zed longer.</p></div>
-      <div class="revenue">
-        <div><h4>Subscriptions</h4><p>Home, Global and Data plans. Global carries roaming and long distance as a premium.</p></div>
-        <div><h4>Travel and data add-ons</h4><p>Data-only eSIMs, top-ups and destination bundles.</p></div>
-        <div><h4>Loyalty and partners</h4><p>Partner-funded perks and Zed Points economics with travel, dining and retail brands.</p></div>
-        <div><h4>Payments</h4><p>zed Pay for bills, top-ups and partner merchants.</p></div>
-        <div><h4>Low acquisition cost</h4><p>Referrals and creator content instead of retail stores and mass media.</p></div>
-        <div><h4>Lean operations</h4><p>Cloud BSS/OSS and eSIM-first service keep cost per subscriber down.</p></div>
+      <div class="sec-head"><span class="eyebrow">Competitive moat</span><h2 class="display">Features are easy to copy. Seven layers aren't.</h2><p class="lede">Becoming an MVNO doesn't give anyone a unique technology. zed's advantage has to come from commercial agreements, customer relationships, distribution, software, data and execution.</p></div>
+      <div class="moat">
+        <div class="pcard"><h3>Global connectivity</h3><p>Multi-country roaming, multiple network relationships and eSIM provisioning.</p></div>
+        <div class="pcard"><h3>Distribution</h3><p>Preferred relationships with immigration consultants, universities, employers and travel operators.</p></div>
+        <div class="pcard"><h3>Customer ownership</h3><p>zed owns billing, the app, service, identity and the subscription lifecycle.</p></div>
+        <div class="pcard"><h3>Family network effects</h3><p>Shared data and pooled rewards make zed the household default.</p></div>
+        <div class="pcard"><h3>Customer insight</h3><p>With consent and privacy safeguards, better recommendations and smarter wholesale buying.</p></div>
+        <div class="pcard"><h3>Loyalty and commerce</h3><p>Partner-funded Zed Points that reward staying, travelling and referring.</p></div>
+        <div class="pcard"><h3>Financial services</h3><p>Payments and transfers through regulated partners, extending the relationship.</p></div>
       </div>
     </div>
   </section>
-
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Roadmap</span><h2 class="display">From build to launch.</h2></div>
+      <div class="sec-head"><span class="eyebrow">Roadmap</span><h2 class="display">Four gated phases.</h2><p class="lede">The biggest mistake would be launching the whole ecosystem at once. Each gate must be met before spending scales.</p></div>
       <div class="road">
-        <div class="now"><span class="when">Now · late 2026</span><h4>In discussions</h4><p>MVNO discussions with Canadian carriers, financing and roaming partners.</p></div>
-        <div><span class="when">H1 2027</span><h4>Partners signed</h4><p>MVNO host agreement, roaming and IPX, eSIM platform, BSS/OSS.</p></div>
-        <div><span class="when">Mid 2027</span><h4>Founding members beta</h4><p>Waitlist customers test plans, app and Zed Points.</p></div>
-        <div><span class="when">Late 2027</span><h4>Public launch</h4><p>Home, Global and Data across Canada. Zed Global roaming in the US, Mexico, the UK and Europe, then expanding to more destinations.</p></div>
+        <div class="now"><span class="when">Dec 2026 – Mar 2027</span><h4>Commercial foundation</h4><p>Host network term sheet, roaming and IPX proposals, platform vendors, financing, working waitlist. Gate: viable host and roaming economics.</p></div>
+        <div><span class="when">Apr – Sep 2027</span><h4>Build and beta</h4><p>Network, eSIM, app, billing and Zed Points integrated. Founding beta and first distribution partners. Gate: end-to-end service tested.</p></div>
+        <div><span class="when">Oct 2027 – Jun 2028</span><h4>Canadian launch</h4><p>Home, Global, Newcomer and Data. Referral engine and family accounts. Gate: repeatable acquisition with positive contribution.</p></div>
+        <div><span class="when">2029 – 2030</span><h4>Platform expansion</h4><p>zed Pay through licensed partners, wider roaming, travel and retail partners. Gate: profitable telecom operations first.</p></div>
       </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap two" style="align-items:start">
+      <div class="card"><span class="eyebrow">Seed financing</span><h3>C$7.5M in two milestone-based closes</h3>
+        <div class="fund">
+          <div class="row"><span>First close: commercial foundation, team, technology, regulatory preparation</span><b>C$3.5M</b></div>
+          <div class="row"><span>Second close: released on signed network and roaming agreements, working activation and billing, tested Global service, founding beta and launch readiness</span><b>C$4.0M</b></div>
+        </div>
+        <p class="note">Authority to expand to C$10M only if commercial milestones justify it. Structure (priced preferred or convertible) to be set with securities counsel. No fees to the founder's firms.</p></div>
+      <div class="card"><span class="eyebrow">Use of funds</span><h3>Where the seed goes</h3>
+        <div class="fund">
+          <div class="row"><span>Marketing and customer acquisition</span><b>C$1.6M</b></div>
+          <div class="row"><span>BSS/OSS, eSIM, app and platform</span><b>C$1.5M</b></div>
+          <div class="row"><span>Network and roaming agreements</span><b>C$1.4M</b></div>
+          <div class="row"><span>Team and customer operations</span><b>C$1.2M</b></div>
+          <div class="row"><span>Working capital and contingency</span><b>C$1.2M</b></div>
+          <div class="row"><span>Legal, regulatory and cybersecurity</span><b>C$0.6M</b></div>
+        </div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Where things stand</span><h2 class="display">Signed versus planned.</h2><p class="lede">So no one mistakes a plan for a contract, here is the status of every major relationship today.</p></div>
+      <div class="tbl-wrap"><table class="status">
+        <thead><tr><th>Relationship</th><th>Status</th><th>Next step</th></tr></thead>
+        <tbody>
+          <tr><td>Canadian host network</td><td class="st wip">In discussions · not signed</td><td>Term sheet with a national carrier</td></tr>
+          <tr><td>International roaming and IPX</td><td class="st wip">Seeking proposals · not signed</td><td>Two proposals with per-GB economics</td></tr>
+          <tr><td>eSIM and BSS/OSS platforms</td><td class="st wip">Vendor selection · not signed</td><td>Select vendors and confirm costs</td></tr>
+          <tr><td>Newcomer, university and employer partners</td><td class="st no">Not yet signed</td><td>First partners during beta</td></tr>
+          <tr><td>zed Pay financial partners</td><td class="st no">Not started · after launch</td><td>Partner review in 2029</td></tr>
+          <tr><td>Advisory board</td><td class="st wip">Recruiting</td><td>Named only once formally joined</td></tr>
+        </tbody></table></div>
     </div>
   </section>
   <section class="sec">
     <div class="wrap two">
-      <div class="card"><span class="eyebrow">Use of funds</span><h3>Where the raise goes</h3><ul><li>Host network and roaming agreements</li><li>Platform: BSS/OSS, eSIM, app, payments and loyalty</li><li>Launch marketing and creator programme</li><li>Core team and a 24/7 human call centre in Canada</li><li>Regulatory and working capital</li></ul><p class="note">Allocations and the full financial plan are in the investor deck, shared privately.</p></div>
-      <div class="card"><span class="eyebrow">Our edge</span><h3>Why this team wins</h3><ul><li>Helped build a Canadian challenger carrier from zero to launch</li><li>Humans where customers need them, AI everywhere else to keep costs and prices down</li><li>Every dollar raised goes into zed. Operating partners are paid in equity tied to investor returns, not fees</li><li>Ran the BSS/OSS platforms carriers depend on</li><li>Loyalty, payments and global perks built in from day one</li><li>A brand designed to spread through social</li></ul></div>
+      <div class="card"><span class="eyebrow">Business model</span><h3>Not the cheapest. The wireless company for people who live globally.</h3><ul><li>Subscriptions: Home, Global, Newcomer and Data</li><li>Travel eSIMs, data top-ups and add-ons</li><li>Partner distribution and loyalty partnerships</li><li>Later: payments and remittance commissions through licensed partners</li><li>Lean operations: cloud BSS/OSS, eSIM-first, AI-assisted service</li></ul></div>
+      <div class="card"><span class="eyebrow">Our edge</span><h3>Why this team wins</h3><ul><li>Helped build a Canadian challenger carrier from zero to launch</li><li>Ran the BSS/OSS platforms carriers depend on</li><li>Every dollar raised goes into zed. Operating partners are paid in equity tied to investor returns, not fees</li><li>Humans where customers need them, AI everywhere else</li><li>Distribution through trusted partners, not just paid ads</li></ul></div>
     </div>
   </section>
   <section class="sec" id="invest-form">
     <div class="wrap two" style="align-items:start">
-      <div class="sec-head" style="margin:0"><span class="eyebrow">Investor access</span><h2 class="display">Request the deck.</h2><p class="lede">Unit economics, pricing strategy and our financial model are in the investor deck, shared privately. For now, email <b>hello@zedmobile.ca</b> with "Investor" in the subject line.</p></div>
+      <div class="sec-head" style="margin:0"><span class="eyebrow">Investor access</span><h2 class="display">Request the deck.</h2><p class="lede">Unit economics, the four-year planning model, roaming sensitivity and the financing plan are in the investor deck, shared privately. For now, email <b>hello@zedmobile.ca</b> with "Investor" in the subject line.</p></div>
       <form class="inv card" id="inv-form" novalidate>
         <label>Name<input id="inv-name" required autocomplete="name"></label>
         <label>Firm<input id="inv-firm" autocomplete="organization"></label>
@@ -960,7 +1067,7 @@ a.tag{text-decoration:none}
     <div class="wrap">
       <span class="eyebrow">Partners</span>
       <h1 class="display">Build zed with us.</h1>
-      <p class="lede">We're selecting technology, network and commercial partners now for a late 2027 launch. If you're a technology partner, send us your materials.</p>
+      <p class="lede">We're selecting network, technology and distribution partners now for a late 2027 launch. If you're a technology partner, send us your materials.</p>
     </div>
   </section>
   <section class="sec tight" style="border-top:0">
@@ -987,6 +1094,21 @@ a.tag{text-decoration:none}
 
   <section class="sec">
     <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Distribution partners</span><h2 class="display">Help people arrive connected.</h2><p class="lede">We plan to reach most customers through organizations they already trust, not just paid ads.</p></div>
+      <div class="pgrid">
+        <div class="pcard"><span class="tag blue">Immigration consultants</span><h3>Pre-arrival activations</h3><p>Refer clients who can get a Canadian number before they fly.</p></div>
+        <div class="pcard"><span class="tag blue">Colleges and universities</span><h3>International student packages</h3><p>Connected from day one of orientation.</p></div>
+        <div class="pcard"><span class="tag blue">Employers</span><h3>Employee wireless benefits</h3><p>For teams hiring from abroad or travelling for work.</p></div>
+        <div class="pcard"><span class="tag blue">Travel agencies and platforms</span><h3>Global plans and travel eSIMs</h3><p>Connectivity sold alongside the trip.</p></div>
+        <div class="pcard"><span class="tag blue">Diaspora organizations</span><h3>Community offers</h3><p>Plans and calling built around the countries members call most.</p></div>
+        <div class="pcard"><span class="tag blue">Financial services firms</span><h3>Cross-referrals</h3><p>Newcomer banking and transfer partners, referring both ways.</p></div>
+      </div>
+      <p class="illus" style="margin-top:16px">Planned: a zed Partner Portal to register referrals, track activations and commissions, and manage corporate accounts.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
       <div class="sec-head"><span class="eyebrow">What we're looking for</span><h2 class="display">Open partner tracks.</h2></div>
       <div class="pgrid">
         <div class="pcard"><span class="tag blue">Network</span><h3>Host network</h3><p>Canadian national network access for voice, text and 5G data.</p></div>
@@ -1004,9 +1126,9 @@ a.tag{text-decoration:none}
 <div class="route" data-route="newcomers" hidden>
   <section class="page-hero">
     <div class="wrap">
-      <span class="eyebrow">For newcomers to Canada</span>
+      <span class="eyebrow">Zed Newcomer · for newcomers to Canada</span>
       <h1 class="display">Land in Canada already connected.</h1>
-      <p class="lede">Moving to Canada is a lot. Your phone shouldn't be one more problem. Get a Canadian number before you fly, skip the credit check, and keep calling and supporting family back home.</p>
+      <p class="lede">Moving to Canada is a lot. Your phone shouldn't be one more problem. Get a Canadian number before you fly, join without a Canadian credit file, and keep calling and supporting family back home.</p>
       <div class="hero-ctas"><a class="btn primary" href="#join">Join the waitlist</a><a class="btn ghost" href="#plans">See the plans</a></div>
     </div>
   </section>
@@ -1021,8 +1143,8 @@ a.tag{text-decoration:none}
   </section>
   <section class="sec">
     <div class="wrap two">
-      <div class="card"><span class="eyebrow">Planned at launch</span><h3>Join without a Canadian credit file</h3><ul><li>No Canadian credit check to join</li><li>No deposit</li><li>Month to month, cancel any time</li><li>One clear monthly price</li></ul></div>
-      <div class="card"><span class="eyebrow">Calls home, money home</span><h3>Stay close to family</h3><ul><li>Long distance to top calling countries on Zed Global</li><li>Send money home in zed Pay through a licensed transfer partner (in development)</li><li>Corridors in planning: India, the Philippines, China, Pakistan and the UAE</li></ul></div>
+      <div class="card"><span class="eyebrow">Planned at launch</span><h3>Join without a Canadian credit file</h3><ul><li>No Canadian credit file needed, subject to identity and fraud checks</li><li>No deposit</li><li>Add family lines as they arrive</li><li>Month to month, cancel any time</li><li>One clear monthly price</li></ul></div>
+      <div class="card"><span class="eyebrow">Calls home, money home</span><h3>Stay close to family</h3><ul><li>Long distance to top calling countries on Zed Global</li><li>Send money home in zed Pay through a licensed transfer partner, after launch</li><li>First corridors under review: India, the Philippines, Pakistan and the UAE</li></ul></div>
     </div>
   </section>
   <section class="sec">
@@ -1035,7 +1157,7 @@ a.tag{text-decoration:none}
   <section class="sec">
     <div class="wrap two">
       <div class="sec-head" style="margin:0"><span class="eyebrow">Community partners</span><h2 class="display">Working with the people who welcome you.</h2></div>
-      <div class="card"><h3>We're building partnerships with</h3><ul><li>Settlement and newcomer agencies</li><li>Universities and colleges with international students</li><li>Employers hiring from abroad</li></ul><a class="btn ghost small" href="#partners" style="justify-self:start">Partner with zed</a></div>
+      <div class="card"><h3>We're building partnerships with</h3><ul><li>Immigration consultants and relocation companies</li><li>Settlement and newcomer agencies</li><li>Universities and colleges with international students</li><li>Employers hiring from abroad</li><li>Diaspora and community organizations</li></ul><a class="btn ghost small" href="#partners" style="justify-self:start">Partner with zed</a></div>
     </div>
     <div class="wrap"><p class="illus" style="margin-top:20px">Newcomer features are in development and depend on partner agreements.</p></div>
   </section>
@@ -1096,7 +1218,7 @@ a.tag{text-decoration:none}
         <li><b>Your browser.</b> The site stores a small setting in your browser's session storage so the intro animation plays only once per visit. We use no advertising cookies and no analytics.</li>
       </ul>
       <h2>When the forms go live</h2>
-      <p>When we connect the waitlist and investor forms, we will collect only what each form asks for (for example your email address, or your name, firm, email and investor type). We will use it to manage the waitlist, tell you about zed's launch, or respond to an investor enquiry. We will email you about the waitlist only if you tick the consent box, and every email will include a way to unsubscribe. We will update this policy before the forms collect anything.</p>
+      <p>When we connect the waitlist and investor forms, we will collect only what each form asks for: for the waitlist, your email and, if you choose, where you live, the plan you're interested in, household lines, travel frequency, current provider and when you'd switch; for investors, your name, firm, email and investor type. We will use it to manage the waitlist, tell you about zed's launch, or respond to an investor enquiry. We will email you about the waitlist only if you tick the consent box, and every email will include a way to unsubscribe. We will update this policy before the forms collect anything.</p>
       <h2>How we use and share information</h2>
       <ul>
         <li>We use personal information only for the purposes described here, or as permitted or required by law.</li>
@@ -1127,7 +1249,7 @@ a.tag{text-decoration:none}
       <h2>About this site</h2>
       <p>This website gives general information about zed mobile, a wireless business that has not launched. zed does not yet offer wireless service, and nothing on this site is an offer of service or a contract.</p>
       <h2>Planned features</h2>
-      <p>Plans, prices, features, roaming destinations, perks, Zed Points, zed Pay, service levels and launch timing described on this site are planned. They may change, and they depend on agreements with network, roaming, technology and payment partners that have not been signed, and on regulatory requirements. Final terms will be published before launch. Illustrations, app screens, sample people and stories are concepts.</p>
+      <p>Plans, prices, features, roaming destinations, perks, Zed Points, zed Pay, service levels and launch timing described on this site are planned. They may change, and they depend on agreements with network, roaming, technology and payment partners that have not been signed, and on regulatory requirements. Price ranges shown are indicative targets, not offers. Final terms will be published before launch. Illustrations, app screens, sample people and stories are concepts.</p>
       <h2>Not an offer of securities</h2>
       <p>Nothing on this site is an offer to sell, or a solicitation of an offer to buy, any securities. Any offering by zed will be made only to accredited or other eligible investors under available prospectus exemptions, through definitive offering documents.</p>
       <h2>Forward-looking statements</h2>
@@ -1151,7 +1273,7 @@ a.tag{text-decoration:none}
   <section class="page-hero">
     <div class="wrap">
       <span class="tag"><i class="dot"></i>En discussions pour devenir ERMV · Lancement visé fin 2027</span>
-      <h1 class="display">Canadien chez vous. Local partout.</h1>
+      <h1 class="display">Le Canada, c'est chez vous. Le monde est à vous.</h1>
       <p class="lede">zed mobile est une entreprise canadienne de services sans fil en préparation. Nous voulons offrir l'abonnement sans fil le plus intelligent au Canada, pensé pour les gens qui ont une vie dans deux pays. Une version française complète du site sera offerte avant le lancement.</p>
       <div class="hero-ctas"><a class="btn primary" href="#join">Joindre la liste d'attente</a><a class="btn ghost" href="#home">English</a></div>
     </div>
@@ -1162,12 +1284,14 @@ a.tag{text-decoration:none}
       <ul>
         <li><b>zed Home</b> : le sans-fil de tous les jours au Canada.</li>
         <li><b>zed Global</b> : l'itinérance intégrée au Canada, aux États-Unis, au Mexique, au Royaume-Uni et en Europe au lancement, puis d'autres destinations, avec les appels interurbains vers les principaux pays.</li>
-        <li><b>zed Data</b> : une eSIM données seulement pour tablettes et appareils d'appoint.</li>
+        <li><b>Zed Newcomer</b> : un numéro canadien avant votre arrivée, sans dossier de crédit canadien (vérifications d'identité et antifraude applicables).</li>
+        <li><b>zed Data</b> : eSIM de voyage, tablettes et recharges de données.</li>
+        <li><b>Zed Family</b> : données et points partagés pour toute la famille.</li>
         <li>Activation eSIM en quelques minutes, sans contrat, et un centre d'appels canadien ouvert 24 heures sur 24, 7 jours sur 7, en français et en anglais.</li>
         <li>Les points Zed, un programme de fidélité pour réduire votre facture.</li>
       </ul>
       <h2>Où nous en sommes</h2>
-      <p>zed n'offre pas encore de service sans fil. Nous sommes en discussions pour devenir un exploitant de réseau mobile virtuel (ERMV) au Canada et visons un lancement à la fin de 2027. Les forfaits, prix, caractéristiques et destinations sont prévus et peuvent changer; ils dépendent d'ententes qui ne sont pas encore signées et des exigences réglementaires.</p>
+      <p>zed n'offre pas encore de service sans fil. Nous sommes en discussions pour devenir un exploitant de réseau mobile virtuel (ERMV) au Canada et visons un lancement à la fin de 2027. Les fourchettes de prix affichées sur la page des forfaits sont indicatives. Les forfaits, prix, caractéristiques et destinations sont prévus et peuvent changer; ils dépendent d'ententes qui ne sont pas encore signées et des exigences réglementaires.</p>
       <h2>Avis</h2>
       <p>Rien sur ce site ne constitue une offre de vente ni une sollicitation d'achat de valeurs mobilières. Toute offre sera faite uniquement à des investisseurs qualifiés, en vertu des dispenses de prospectus applicables. Voir aussi notre <a href="#privacy">politique de confidentialité</a> et nos <a href="#terms">conditions d'utilisation</a> (en anglais pour l'instant).</p>
       <h2>Nous joindre</h2>
@@ -1182,9 +1306,17 @@ a.tag{text-decoration:none}
   <div class="wrap">
     <span class="eyebrow" style="color:inherit;opacity:.8">Founding members</span>
     <h2 class="display" id="join">Zed's the word.</h2>
-    <p style="font-size:18px;max-width:52ch;opacity:.9">Join the waitlist for founding-member pricing and bonus Zed Points at launch.</p>
+    <p style="font-size:18px;max-width:52ch;opacity:.9">Join the waitlist for founding-member pricing and bonus Zed Points at launch. The extra questions are optional and help us plan coverage and partners.</p>
     <form class="wait" id="wait-form" novalidate><input id="wait-email" type="email" placeholder="you@email.com" aria-label="Email" autocomplete="email"><button class="btn primary" type="submit">Join the waitlist</button></form>
-    <label class="consent"><input type="checkbox" id="wait-ok"> Yes, zed mobile may email me about the waitlist and launch. I can unsubscribe at any time. See our <a href="#privacy">privacy policy</a>.</label>
+    <div class="wait-more" aria-label="Optional details">
+      <label>Where you live now<select id="w-country"><option value="">Choose</option><option>Canada</option><option>Moving to Canada</option><option>Outside Canada</option></select></label>
+      <label>Plan you're interested in<select id="w-plan"><option value="">Choose</option><option>zed Home</option><option>Zed Global</option><option>Zed Newcomer</option><option>zed Data</option><option>Not sure yet</option></select></label>
+      <label>Lines in your household<select id="w-lines"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4 or more</option></select></label>
+      <label>Trips abroad a year<select id="w-trips"><option value="">Choose</option><option>None</option><option>1–2</option><option>3–5</option><option>6 or more</option></select></label>
+      <label>Current provider<input id="w-carrier" autocomplete="off" placeholder="Optional"></label>
+      <label>When you'd switch<select id="w-when"><option value="">Choose</option><option>At launch</option><option>Within 6 months of launch</option><option>Later</option><option>Just curious</option></select></label>
+    </div>
+    <label class="consent"><input type="checkbox" id="wait-ok"><span>Yes, zed mobile may email me about the waitlist and launch. I can unsubscribe at any time. See our <a href="#privacy">privacy policy</a>.</span></label>
     <span class="formmsg" id="wait-msg" role="status"></span>
   </div>
 </section>
@@ -1229,7 +1361,7 @@ a.tag{text-decoration:none}
   const heart = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 
   /* ticker */
-  const tick = ['<b>●</b> Welcome to Zed Mobile','Your last stop for wireless, globally','Humans where you need them','AI that passes the savings to you','The smartest wireless subscription in Canada','New to Canada? Land connected','In MVNO discussions','Zed Global planned: Canada, US, Mexico, UK, Europe','Targeting late 2027','Canadian at home, local everywhere','Technology partners: hello@zedmobile.ca'];
+  const tick = ['<b>●</b> Welcome to Zed Mobile','Canada is home. The world is yours.','Wireless without borders','Your last stop for wireless, globally','Humans where you need them','AI that passes the savings to you','The smartest wireless subscription in Canada','New to Canada? Land connected','In MVNO discussions','Zed Global planned: Canada, US, Mexico, UK, Europe','Targeting late 2027','Canadian at home, local everywhere','Technology partners: hello@zedmobile.ca'];
   const t = tick.map(x=>'<span>'+x+'</span>').join('');
   $('#ticker').innerHTML = t + t + t + t;
 
@@ -1364,7 +1496,7 @@ a.tag{text-decoration:none}
   function pts(){
     const mo=+$('#p-mo').value, ref=+$('#p-ref').value, tr=+$('#p-trip').value;
     $('#o-mo').textContent=mo; $('#o-ref').textContent=ref; $('#o-trip').textContent=tr;
-    const total=mo*100+ref*1000+tr*20; $('#p-total').textContent=fmt(total);
+    const total=mo*100+ref*1000+tr*20; $('#p-total').textContent=fmt(total); $('#p-cash').textContent='$'+(total/100).toFixed(2);
     let ti=0; TIERS.forEach((t,i)=>{ if(total>=t[1]) ti=i; });
     $('#p-tier').textContent=TIERS[ti][0];
     if(ti<2){ const lo=TIERS[ti][1], hi=TIERS[ti+1][1]; $('#p-bar').style.width=((total-lo)/(hi-lo)*100)+'%'; $('#p-next').textContent=fmt(hi-total)+' points to '+TIERS[ti+1][0]; }
