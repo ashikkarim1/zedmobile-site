@@ -511,6 +511,8 @@ a.tag{text-decoration:none}
 @media (min-width:981px){ .plans{grid-template-rows:auto auto auto 1fr auto} .plan{grid-row:span 5;grid-template-rows:subgrid} }
 
 /* strategy pass */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+button[disabled]{opacity:.6;cursor:wait}
 @media (min-width:981px){ .plans{grid-template-columns:repeat(4,1fr)} }
 @media (min-width:981px) and (max-width:1240px){ .plans{grid-template-columns:repeat(2,1fr)} }
 .price .per{font-size:14px;color:var(--ink-2)}
@@ -1212,13 +1214,14 @@ a.tag{text-decoration:none}
       <p>zed mobile ("zed", "we") is a pre-launch Canadian wireless business. We do not yet offer wireless service. You can reach the person accountable for privacy at zed at <b>hello@zedmobile.ca</b>, with "Privacy" in the subject line.</p>
       <h2>What we collect today</h2>
       <ul>
-        <li><b>Website forms.</b> The waitlist and investor forms on this site are not connected yet. Anything typed into them stays in your browser and is not sent to us.</li>
+        <li><b>Waitlist.</b> If you join the waitlist, we collect your email and, only if you choose to share them, where you live, the plan you're interested in, household lines, how often you travel, your current provider and when you'd switch. We collect it only when you tick the consent box.</li>
+        <li><b>Investor requests.</b> If you request the investor deck, we collect your name, firm, email, investor type and your confirmation of investor eligibility.</li>
         <li><b>Email.</b> If you email us, we receive your email address, your name if you include it, and your message.</li>
-        <li><b>Hosting and fonts.</b> This site is hosted by GitHub Pages and loads fonts from Google Fonts. Those providers receive your IP address and basic browser information when you visit, under their own privacy policies.</li>
+        <li><b>Hosting and fonts.</b> This site is hosted by GitHub Pages and loads fonts from Google Fonts; form entries are processed by Google. Those providers receive your IP address and basic browser information when you visit, under their own privacy policies.</li>
         <li><b>Your browser.</b> The site stores a small setting in your browser's session storage so the intro animation plays only once per visit. We use no advertising cookies and no analytics.</li>
       </ul>
-      <h2>When the forms go live</h2>
-      <p>When we connect the waitlist and investor forms, we will collect only what each form asks for: for the waitlist, your email and, if you choose, where you live, the plan you're interested in, household lines, travel frequency, current provider and when you'd switch; for investors, your name, firm, email and investor type. We will use it to manage the waitlist, tell you about zed's launch, or respond to an investor enquiry. We will email you about the waitlist only if you tick the consent box, and every email will include a way to unsubscribe. We will update this policy before the forms collect anything.</p>
+      <h2>How we use form information</h2>
+      <p>We use waitlist information to tell you about zed's launch, founding-member pricing and Zed Points, and to plan coverage and partners. We use investor information to respond to your request. Form entries are stored in a Google Sheet in our Google Workspace account, and we email you a confirmation when you submit. Every waitlist email includes a way to unsubscribe, and you can ask us to delete your information at any time.</p>
       <h2>How we use and share information</h2>
       <ul>
         <li>We use personal information only for the purposes described here, or as permitted or required by law.</li>
@@ -1302,6 +1305,7 @@ a.tag{text-decoration:none}
 </main>
 
 
+<input type="text" id="hp-site" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <section class="band" id="join-band">
   <div class="wrap">
     <span class="eyebrow" style="color:inherit;opacity:.8">Founding members</span>
@@ -1511,11 +1515,29 @@ a.tag{text-decoration:none}
 
   /* forms (prototype: no backend yet) */
   const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  $('#wait-form').addEventListener('submit',e=>{ e.preventDefault(); const v=$('#wait-email').value.trim();
-    $('#wait-msg').textContent = !$('#wait-ok').checked && okEmail(v) ? 'Tick the box so we can email you about the waitlist.' : okEmail(v) ? 'Thanks! The waitlist isn\'t connected yet in this prototype. Your email wasn\'t sent anywhere.' : 'Enter an email like name@example.com.'; });
-  $('#inv-form').addEventListener('submit',e=>{ e.preventDefault();
+  /* lead forms: entries go to the zed Google Sheet through an Apps Script web app */
+  const LEADS_URL = 'https://script.google.com/macros/s/AKfycbxCpfYgeFs0o9Me1Vv6ZtsxS4rEdEY1E6Eh8G7bjsWuH8c4ph98E1ovJv-BfAaTAp7Y/exec';
+  const send = (data) => fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(Object.assign({ page: location.hash || '#home', website: $('#hp-site').value }, data)) });
+  const busy = (form, on) => form.querySelectorAll('button[type=submit]').forEach(b => { b.disabled = on; });
+  $('#wait-form').addEventListener('submit',e=>{ e.preventDefault(); const f=e.currentTarget, v=$('#wait-email').value.trim(), m=$('#wait-msg');
+    if(!okEmail(v)){ m.textContent='Enter an email like name@example.com.'; return; }
+    if(!$('#wait-ok').checked){ m.textContent='Tick the box so we can email you about the waitlist.'; return; }
+    if(!LEADS_URL){ m.textContent='Thanks! The waitlist isn\'t connected yet. Your email wasn\'t sent anywhere.'; return; }
+    busy(f,true); m.textContent='Sending…';
+    send({ form:'waitlist', email:v, consent:'yes', lives:$('#w-country').value, plan:$('#w-plan').value, lines:$('#w-lines').value, trips:$('#w-trips').value, carrier:$('#w-carrier').value.trim(), when:$('#w-when').value })
+      .then(()=>{ m.textContent="You're on the list. Check your inbox for a confirmation from zed."; f.reset(); $('#wait-ok').checked=false; document.querySelectorAll('.wait-more select, .wait-more input').forEach(x=>x.value=''); })
+      .catch(()=>{ m.textContent='Something went wrong. Please email hello@zedmobile.ca and we\'ll add you.'; })
+      .finally(()=>busy(f,false)); });
+  $('#inv-form').addEventListener('submit',e=>{ e.preventDefault(); const f=e.currentTarget, m=$('#inv-msg');
     const n=$('#inv-name').value.trim(), v=$('#inv-email').value.trim();
-    $('#inv-msg').textContent = (!n||!okEmail(v)) ? 'Add your name and a valid email.' : !$('#inv-ok').checked ? 'Please confirm you are an accredited, institutional or other eligible investor.' : 'Prototype form, nothing was sent. Email hello@zedmobile.ca with "Investor" in the subject.'; });
+    if(!n||!okEmail(v)){ m.textContent='Add your name and a valid email.'; return; }
+    if(!$('#inv-ok').checked){ m.textContent='Please confirm you are an accredited, institutional or other eligible investor.'; return; }
+    if(!LEADS_URL){ m.textContent='This form isn\'t connected yet. Email hello@zedmobile.ca with "Investor" in the subject.'; return; }
+    busy(f,true); m.textContent='Sending…';
+    send({ form:'investor', name:n, firm:$('#inv-firm').value.trim(), email:v, type:$('#inv-size').value, eligible:'yes' })
+      .then(()=>{ m.textContent='Thanks. We\'ve received your request and will be in touch from hello@zedmobile.ca.'; f.reset(); })
+      .catch(()=>{ m.textContent='Something went wrong. Please email hello@zedmobile.ca with "Investor" in the subject.'; })
+      .finally(()=>busy(f,false)); });
   $('#copy-mail').addEventListener('click',()=>{
     const msg=$('#copy-msg');
     navigator.clipboard.writeText('hello@zedmobile.ca').then(()=>{msg.textContent='Copied hello@zedmobile.ca';}).catch(()=>{ const r=document.createRange(); r.selectNodeContents($('#mail')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent='Address selected. Press Ctrl+C or ⌘C to copy.'; });
